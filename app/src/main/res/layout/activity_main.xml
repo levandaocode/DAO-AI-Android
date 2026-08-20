@@ -66,7 +66,7 @@
                 android:layout_weight="1"
                 android:hint="Nhập tin nhắn..."
                 android:textColor="@color/dao_text"
-                android:hintTextColor="#AAFFFFFF"/>
+                android:textColorHint="#AAFFFFFF"/>
 
             <Button
                 android:id="@+id/sendButton"
@@ -109,7 +109,7 @@
             android:hint="https://ten-mien-cua-ban/api/chat"
             android:inputType="textUri"
             android:textColor="@color/dao_text"
-            android:hintTextColor="#AAFFFFFF"/>
+            android:textColorHint="#AAFFFFFF"/>
 
         <LinearLayout
             android:layout_width="match_parent"
