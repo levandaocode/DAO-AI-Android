@@ -1,0 +1,6 @@
+<resources>
+    <color name="dao_bg">#120018</color>
+    <color name="dao_panel">#24102F</color>
+    <color name="dao_accent">#FF4FD8</color>
+    <color name="dao_text">#FFFFFF</color>
+</resources>

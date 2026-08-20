@@ -1,0 +1,45 @@
+name: Build DAO AI Release APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Restore release keystore
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.DAO_AI_KEYSTORE_B64 }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/DAO_AI_RELEASE.p12"
+
+      - name: Build signed release APK
+        env:
+          DAO_AI_KEYSTORE_PATH: ${{ runner.temp }}/DAO_AI_RELEASE.p12
+          DAO_AI_KEYSTORE_PASSWORD: ${{ secrets.DAO_AI_KEYSTORE_PASSWORD }}
+          DAO_AI_KEY_PASSWORD: ${{ secrets.DAO_AI_KEY_PASSWORD }}
+          DAO_AI_KEY_ALIAS: dao_ai_release
+        run: gradle :app:assembleRelease
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAO-AI-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

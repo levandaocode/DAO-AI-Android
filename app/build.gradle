@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dao.ai'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.dao.ai"
+        minSdk 29
+        targetSdk 35
+        versionCode 6
+        versionName "0.6"
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("DAO_AI_KEYSTORE_PATH")
+            if (ksPath != null && !ksPath.isEmpty()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("DAO_AI_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("DAO_AI_KEY_ALIAS") ?: "dao_ai_release"
+                keyPassword System.getenv("DAO_AI_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
